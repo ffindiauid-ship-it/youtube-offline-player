@@ -1,0 +1,22 @@
+
+{
+  "id": "/",
+  "name": "YouTube Offline Player",
+  "short_name": "Offline Player",
+  "description": "Your personal offline video library",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "categories": ["video", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
