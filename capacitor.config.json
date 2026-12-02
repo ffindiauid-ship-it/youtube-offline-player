@@ -1,5 +1,5 @@
 {
-  "appId": "com.example.youtubeofflineplayer",
+  "appId": "com.youtubeoffline.player",
   "appName": "YouTube Offline Player",
   "webDir": "dist"
 }
