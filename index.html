@@ -1,70 +1,102 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101116">
-  <meta name="description" content="A local offline video library and player.">
+  <meta name="description" content="Your personal offline video library.">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
   <title>YouTube Offline Player</title>
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="Home"><span class="brand-mark">▶</span><span>YouTube <b>Offline</b></span></a>
-      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">☼</button>
+  <div class="app">
+    <header>
+      <div class="logo">▶ <span>Offline</span> Player</div>
+      <div class="header-actions">
+        <button id="themeToggle" aria-label="Toggle theme">☼</button>
+      </div>
     </header>
-    <main>
-      <section class="hero">
-        <div>
-          <p class="eyebrow">YOUR PERSONAL VIDEO SPACE</p>
-          <h1>Watch what you <span>saved.</span></h1>
-          <p class="sub">Your local videos, ready whenever you are — even offline.</p>
-        </div>
-        <div class="hero-icon">▶</div>
-      </section>
 
-      <section class="toolbar">
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="videos">My videos</button>
-          <button class="tab" data-tab="youtube">YouTube links</button>
-        </div>
-        <label class="import-btn">＋ Import videos<input id="videoInput" type="file" accept="video/*" multiple hidden></label>
-      </section>
+    <section class="hero">
+      <h1>Your videos. Your library.</h1>
+      <p>Save your legally obtained videos and watch them offline.</p>
+    </section>
 
-      <section id="videosPanel">
-        <div class="section-head">
-          <div><h2>Offline library</h2><p id="videoCount">0 videos saved on this device</p></div>
-          <input id="searchInput" class="search" type="search" placeholder="Search videos…" aria-label="Search videos">
-        </div>
-        <div id="videoGrid" class="grid"></div>
-        <div id="emptyVideos" class="empty">
-          <div class="empty-icon">▣</div><h3>Your library is waiting</h3>
-          <p>Import a video file from your phone to watch it offline.</p>
-          <label class="primary-btn">Choose videos<input type="file" accept="video/*" multiple hidden id="emptyImport"></label>
-        </div>
-      </section>
+    <nav class="tabs">
+      <button class="tab active" data-tab="videos">My Videos</button>
+      <button class="tab" data-tab="youtube">YouTube Links</button>
+    </nav>
 
-      <section id="youtubePanel" hidden>
-        <div class="section-head"><div><h2>Saved YouTube links</h2><p>Links open on YouTube when you're online.</p></div></div>
-        <form id="youtubeForm" class="link-form">
-          <input id="youtubeUrl" type="url" placeholder="Paste a YouTube video URL" required>
-          <button class="primary-btn" type="submit">Save link</button>
-        </form>
-        <div id="youtubeList" class="link-list"></div>
-        <p class="hint">Saving a link does not download its video. For offline viewing, use YouTube's official offline feature where available, or import a video file you are authorized to use.</p>
-      </section>
-    </main>
+    <section id="videosPanel" class="panel">
+      <h2>My Offline Library</h2>
+      <p id="videoCount" class="hint">Loading videos...</p>
 
-    <footer>Made for your own videos · Files stay on this device</footer>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Search your videos..."
+      >
+
+      <label class="upload-area">
+        <h3>＋ Import videos</h3>
+        <p>Select video files stored on your phone.</p>
+        <input
+          id="videoInput"
+          type="file"
+          accept="video/*"
+          multiple
+        >
+      </label>
+
+      <div id="emptyVideos" class="hint">
+        Your library is empty. Import a video to get started.
+        <br><br>
+        <input
+          id="emptyImport"
+          type="file"
+          accept="video/*"
+          multiple
+        >
+      </div>
+
+      <div id="videoGrid" class="video-grid"></div>
+    </section>
+
+    <section id="youtubePanel" class="panel" hidden>
+      <h2>YouTube Links</h2>
+      <p class="hint">
+        Save links to your favourite YouTube videos.
+        Internet is required to stream them.
+      </p>
+
+      <form id="youtubeForm">
+        <input
+          id="youtubeUrl"
+          class="url-input"
+          type="url"
+          placeholder="Paste YouTube URL..."
+          required
+        >
+        <button class="primary-btn" type="submit">
+          Save link
+        </button>
+      </form>
+
+      <div id="youtubeList"></div>
+    </section>
   </div>
 
-  <dialog id="playerDialog" class="player-dialog">
-    <div class="dialog-head"><strong id="playerTitle">Now playing</strong><button id="closePlayer" class="icon-btn" aria-label="Close player">✕</button></div>
+  <dialog id="playerDialog">
+    <h3 id="playerTitle">Video player</h3>
     <video id="videoPlayer" controls playsinline></video>
+    <br><br>
+    <button id="closePlayer">Close player</button>
   </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="toast" role="status"></div>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
