@@ -1,0 +1,302 @@
+
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color-scheme: dark;
+  --bg: #101116;
+  --surface: #1b1d26;
+  --surface2: #252835;
+  --text: #f5f5f7;
+  --muted: #a4a8b5;
+  --accent: #8b78ff;
+  --border: #343746;
+  --danger: #ff647c;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface2: #eceef5;
+  --text: #191a22;
+  --muted: #656b78;
+  --accent: #6850e8;
+  --border: #dedfe8;
+  --danger: #d83250;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: min(100% - 32px, 1050px);
+  margin: auto;
+  padding-bottom: 50px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: var(--surface2);
+  color: var(--text);
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+#themeToggle {
+  font-size: 20px;
+}
+
+.hero {
+  padding: 25px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #5540a5, #28234c);
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(25px, 5vw, 38px);
+  margin: 0 0 10px;
+}
+
+.hero p {
+  color: #e0ddf5;
+  line-height: 1.6;
+}
+
+.primary-btn, .play-btn {
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.tab.active {
+  background: var(--accent);
+  color: white;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.search-input, .url-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  margin: 10px 0;
+}
+
+.upload-area {
+  border: 2px dashed var(--accent);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.upload-area p {
+  color: var(--muted);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.video-preview {
+  height: 135px;
+  background: linear-gradient(135deg, #302a58, #171923);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 38px;
+  color: white;
+}
+
+.video-preview small {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-size: 10px;
+  background: #211d3e;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.video-info {
+  padding: 13px;
+}
+
+.video-info h3 {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.video-info p, .hint, .empty-small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-actions button {
+  flex: 1;
+  font-size: 12px;
+}
+
+.delete-btn {
+  color: var(--danger);
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.link-title {
+  flex: 1;
+  min-width: 100px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+dialog {
+  width: min(95%, 800px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+dialog::backdrop {
+  background: #000b;
+}
+
+dialog video {
+  width: 100%;
+  max-height: 65vh;
+  background: black;
+}
+
+#playerTitle {
+  overflow-wrap: anywhere;
+}
+
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 100;
+}
+
+#toast.show {
+  opacity: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 500px) {
+  .app {
+    width: calc(100% - 22px);
+  }
+
+  .hero, .panel {
+    padding: 16px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    gap: 10px;
+  }
+}
